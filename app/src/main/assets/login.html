@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - Hôm Nay Ăn Gì?</title>
+    <link rel="stylesheet" href="./auth-style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">🍜</div>
+    <h1>Hôm Nay Ăn Gì?</h1>
+    <p>Đăng nhập để sử dụng ứng dụng</p>
+
+    <form id="login-form">
+        <div class="form-group">
+            <label for="username">Tên đăng nhập</label>
+            <input type="text" id="username" placeholder="Nhập tên đăng nhập" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+        </div>
+
+        <div id="error-message" class="error-message hidden"></div>
+
+        <button type="submit" class="btn-primary">Đăng Nhập</button>
+    </form>
+
+    <div class="divider">
+        <span>HOẶC</span>
+    </div>
+
+    <button id="register-btn" class="btn-secondary">Tạo Tài Khoản Mới</button>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

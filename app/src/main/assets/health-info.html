@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Tin Sức Khỏe - Hôm Nay Ăn Gì?</title>
+    <link rel="stylesheet" href="./auth-style.css">
+    <style>
+        .health-options {
+            display: grid;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .health-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .health-option:hover {
+            border-color: #667eea;
+            background: #f0f2ff;
+        }
+        
+        .health-option.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .health-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+        }
+        
+        .health-label {
+            flex: 1;
+        }
+        
+        .health-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #333;
+            display: block;
+        }
+        
+        .health-desc {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+            display: block;
+        }
+        
+        .health-emoji {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 500px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">🍽️</div>
+    <h1>Thông Tin Sức Khỏe</h1>
+    <p>Cho chúng tôi biết về bạn để gợi ý món ăn phù hợp</p>
+
+    <form id="health-form">
+        <div class="form-group">
+            <label for="user-name">Tên của bạn</label>
+            <input type="text" id="user-name" placeholder="Nhập tên của bạn" required>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="weight">Cân nặng (kg)</label>
+                <input type="number" id="weight" placeholder="VD: 65" required min="30" max="200" step="0.1">
+            </div>
+            
+            <div class="form-group">
+                <label for="height">Chiều cao (cm)</label>
+                <input type="number" id="height" placeholder="VD: 170" required min="100" max="250">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Tình trạng sức khỏe hiện tại</label>
+            <div class="health-options">
+                <label class="health-option">
+                    <input type="radio" name="health-status" value="sick" required>
+                    <div class="health-label">
+                        <span class="health-name">Đang bị bệnh</span>
+                        <span class="health-desc">Cảm, sốt, ốm yếu - Cần món ăn nhẹ, dễ tiêu</span>
+                    </div>
+                    <span class="health-emoji">🤒</span>
+                </label>
+
+                <label class="health-option">
+                    <input type="radio" name="health-status" value="recovering" required>
+                    <div class="health-label">
+                        <span class="health-name">Đang hồi phục</span>
+                        <span class="health-desc">Sau ốm, cần bồi bổ sức khỏe</span>
+                    </div>
+                    <span class="health-emoji">😌</span>
+                </label>
+
+                <label class="health-option">
+                    <input type="radio" name="health-status" value="normal" required>
+                    <div class="health-label">
+                        <span class="health-name">Bình thường</span>
+                        <span class="health-desc">Sức khỏe ổn định, không vấn đề gì</span>
+                    </div>
+                    <span class="health-emoji">😊</span>
+                </label>
+
+                <label class="health-option">
+                    <input type="radio" name="health-status" value="diet" required>
+                    <div class="health-label">
+                        <span class="health-name">Đang ăn kiêng</span>
+                        <span class="health-desc">Giảm cân, ăn healthy - Ít calo, nhiều rau</span>
+                    </div>
+                    <span class="health-emoji">🥗</span>
+                </label>
+
+                <label class="health-option">
+                    <input type="radio" name="health-status" value="athlete" required>
+                    <div class="health-label">
+                        <span class="health-name">Tập luyện thể thao</span>
+                        <span class="health-desc">Cần nhiều protein, năng lượng cao</span>
+                    </div>
+                    <span class="health-emoji">💪</span>
+                </label>
+            </div>
+        </div>
+
+        <div id="error-message" class="error-message hidden"></div>
+
+        <button type="submit" class="btn-primary">Bắt Đầu Tìm Món Ăn</button>
+    </form>
+</div>
+
+<script src="health-info.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hôm Nay Ăn Gì?</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+<div class="container">
+    <!-- Nút cập nhật thông tin - Floating ở góc trên phải -->
+    <button id="update-info-btn" class="logout-btn-floating" type="button">Cập nhật</button>
+
+    <!-- Thông tin người dùng -->
+    <div class="user-info">
+        <div class="welcome-text">
+            <span><strong id="user-name"></strong> | Cân nặng: <strong id="user-weight"></strong>kg | BMI: <strong id="user-bmi"></strong></span>
+        </div>
+    </div>
+
+    <!-- Thông tin tình trạng sức khỏe -->
+    <div id="health-status-info" class="health-status-badge"></div>
+
+    <h1>Hôm Nay Ăn Gì?</h1>
+    <p id="meal-time-info">Không biết ăn gì? Để tôi giúp bạn!</p>
+
+    <div id="result-container">
+        <h2 id="food-suggestion">Bấm nút để tìm món ăn...</h2>
+        <button id="search-google-btn" class="hidden" type="button">Tìm hình ảnh món này</button>
+    </div>
+
+    <button id="find-food-btn" type="button">Tìm Món Ăn Ngay!</button>
+</div>
+
+<!-- ==================================================== -->
+<!-- POPUP CẬP NHẬT THÔNG TIN CÁ NHÂN -->
+<!-- ==================================================== -->
+<div id="update-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <h2>Cập nhật thông tin</h2>
+        <p>Nhập chiều cao và cân nặng mới của bạn.</p>
+
+        <form id="update-form">
+            <div class="form-group">
+                <label for="new-height">Chiều cao (cm)</label>
+                <input type="number" id="new-height" placeholder="Ví dụ: 170" required>
+            </div>
+            <div class="form-group">
+                <label for="new-weight">Cân nặng (kg)</label>
+                <input type="number" id="new-weight" step="0.1" placeholder="Ví dụ: 65.5" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancel-update-btn" class="btn-secondary">Hủy</button>
+                <button type="submit" id="confirm-update-btn" class="btn-primary">Lưu thay đổi</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

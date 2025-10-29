@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Thời Gian - Hôm Nay Ăn Gì?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #1a237e;
+            text-align: center;
+        }
+        .time-section {
+            background: #f5f5f5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #4CAF50;
+        }
+        .time-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        .food-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .food-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .current-time {
+            text-align: center;
+            font-size: 20px;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .btn {
+            background: linear-gradient(135deg, #4CAF50, #8BC34A);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin: 10px 0;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+        }
+        .breakfast { border-left-color: #FF9800; }
+        .lunch { border-left-color: #4CAF50; }
+        .dinner { border-left-color: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🕐 Test Chức Năng Theo Thời Gian</h1>
+        
+        <div class="current-time" id="current-time"></div>
+        
+        <button class="btn" onclick="window.location.href='index.html'">
+            Đến Trang Chính
+        </button>
+
+        <div class="time-section breakfast">
+            <h2>🌅 BUỔI SÁNG (5:00 - 10:59)</h2>
+            <p><strong>Món ăn phù hợp:</strong> Nhẹ nhàng, dễ tiêu, đủ năng lượng cho ngày mới</p>
+            <div class="food-list">
+                <div class="food-item">Phở bò</div>
+                <div class="food-item">Bánh mì thịt nướng</div>
+                <div class="food-item">Bún bò Huế</div>
+                <div class="food-item">Bánh cuốn</div>
+                <div class="food-item">Xôi xéo</div>
+                <div class="food-item">Cháo lòng</div>
+                <div class="food-item">Hủ tiếu</div>
+                <div class="food-item">Bún riêu</div>
+                <div class="food-item">Bánh bao</div>
+                <div class="food-item">Cơm tấm sườn</div>
+                <div class="food-item">Mì Quảng</div>
+                <div class="food-item">Bánh mì pate</div>
+            </div>
+        </div>
+
+        <div class="time-section lunch">
+            <h2>☀️ BUỔI TRƯA (11:00 - 16:59)</h2>
+            <p><strong>Món ăn phù hợp:</strong> No, đầy đủ dinh dưỡng, bổ dưỡng</p>
+            <div class="food-list">
+                <div class="food-item">Cơm tấm sườn bì chả</div>
+                <div class="food-item">Bún chả Hà Nội</div>
+                <div class="food-item">Phở bò tái chín</div>
+                <div class="food-item">Cơm gà xối mỡ</div>
+                <div class="food-item">Bún bò Huế</div>
+                <div class="food-item">Hủ tiếu Nam Vang</div>
+                <div class="food-item">Mì Quảng</div>
+                <div class="food-item">Cơm sườn nướng</div>
+                <div class="food-item">Bún thịt nướng</div>
+                <div class="food-item">Cơm rang dương châu</div>
+                <div class="food-item">Bánh xèo</div>
+                <div class="food-item">Bánh căn</div>
+            </div>
+        </div>
+
+        <div class="time-section dinner">
+            <h2>🌙 BUỔI TỐI (17:00 - 4:59)</h2>
+            <p><strong>Món ăn phù hợp:</strong> Đa dạng, sum họp, thư giãn</p>
+            <div class="food-list">
+                <div class="food-item">Lẩu thái chua cay</div>
+                <div class="food-item">Lẩu hải sản</div>
+                <div class="food-item">Gỏi cuốn</div>
+                <div class="food-item">Nem lụi</div>
+                <div class="food-item">Bún đậu mắm tôm</div>
+                <div class="food-item">Bánh xèo</div>
+                <div class="food-item">Cơm chiên hải sản</div>
+                <div class="food-item">Bún riêu cua</div>
+                <div class="food-item">Phở cuốn</div>
+                <div class="food-item">Bánh tráng trộn</div>
+                <div class="food-item">Chả cá Lã Vọng</div>
+                <div class="food-item">Bánh khọt</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666;">
+            <p>⏰ Ứng dụng sẽ tự động chọn món ăn phù hợp dựa trên thời gian hiện tại</p>
+        </div>
+    </div>
+
+    <script>
+        function updateCurrentTime() {
+            const now = new Date();
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            
+            let mealTime = '';
+            let emoji = '';
+            
+            if (hour >= 5 && hour < 11) {
+                mealTime = 'BUỔI SÁNG';
+                emoji = '🌅';
+            } else if (hour >= 11 && hour < 17) {
+                mealTime = 'BUỔI TRƯA';
+                emoji = '☀️';
+            } else {
+                mealTime = 'BUỔI TỐI';
+                emoji = '🌙';
+            }
+            
+            const timeString = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+            document.getElementById('current-time').innerHTML = 
+                `${emoji} Hiện tại: ${timeString} - ${mealTime}`;
+        }
+        
+        // Cập nhật thời gian khi tải trang
+        updateCurrentTime();
+        
+        // Cập nhật mỗi giây
+        setInterval(updateCurrentTime, 1000);
+    </script>
+</body>
+</html>
